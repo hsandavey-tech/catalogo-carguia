@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo Carguía — Vendedores</title>
+<title>Catálogo Carguía — VENTAS</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; color: #1c2733; }
@@ -50,7 +50,7 @@
 </head>
 <body>
 <header>
-  <h1>CATÁLOGO CARGUÍA — VENDEDORES</h1>
+  <h1>CATÁLOGO CARGUÍA — VENTAS</h1>
   <p>Precios de venta · Existencia según inventario del 25 dic 2026</p>
   <div class="veh">
     <span class="tag">🚗 Busca por vehículo:</span>
@@ -90,7 +90,7 @@
   <button id="copy">📋 Copiar ficha para WhatsApp</button>
 </div></div>
 
-<script src="data-ventas.js"></script>
+<script src="data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? '—' : '$' + v.toLocaleString('es-MX', {minimumFractionDigits: 0});
