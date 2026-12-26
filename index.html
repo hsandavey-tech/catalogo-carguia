@@ -51,7 +51,7 @@
 <body>
 <header>
   <h1>CATÁLOGO CARGUÍA — VENDEDORES</h1>
-  <p>Precio de venta = costo + 70% · Existencia según inventario del 25 dic 2026</p>
+  <p>Precios de venta · Existencia según inventario del 25 dic 2026</p>
   <div class="veh">
     <span class="tag">🚗 Busca por vehículo:</span>
     <select id="mk"><option value="">Marca</option></select>
@@ -85,13 +85,12 @@
     <tr><td class="k">Código</td><td id="mcode"></td></tr>
     <tr><td class="k">Le queda a</td><td id="mfit"></td></tr>
     <tr><td class="k">Existencia</td><td id="mstock"></td></tr>
-    <tr><td class="k">Costo</td><td id="mcost"></td></tr>
     <tr><td class="k">Precio de venta (+70%)</td><td id="mprice" class="price"></td></tr>
   </table>
   <button id="copy">📋 Copiar ficha para WhatsApp</button>
 </div></div>
 
-<script src="data.js"></script>
+<script src="data-ventas.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? '—' : '$' + v.toLocaleString('es-MX', {minimumFractionDigits: 0});
@@ -153,14 +152,13 @@ function card(p) {
   const el = document.createElement('div'); el.className = 'card';
   const ft = fitText(p);
   el.innerHTML = `
-    <div class="ph">${p.img ? `<img loading="lazy" src="img/${encodeURIComponent(p.c)}.jpg" alt="">` : '<div class="nophoto">SIN FOTO<br><small>(no sale en los PDF)</small></div>'}</div>
+    <div class="ph">${p.img ? `<img loading="lazy" src="img/${encodeURIComponent(p.c)}.jpg" alt="">` : '<div class="nophoto">SIN FOTO</div>'}</div>
     <div class="info">
       <div><span class="code">${p.c}</span>${p.annex ? '<span class="annex-tag">SOLO PDF</span>' : ''}</div>
       <div class="name">${p.n}</div>
       ${ft ? `<div class="fit">🚗 ${ft}</div>` : ''}
       <div class="cat">${p.cat}</div>
       <div class="row"><span class="k">Existencia</span>${stockHtml(p)}</div>
-      <div class="row"><span class="k">Costo</span><span>${fmt2(p.cost)}</span></div>
       <div class="row"><span class="k">Precio venta</span><span class="price">${fmt(p.p)}</span></div>
     </div>`;
   el.onclick = () => openModal(p);
@@ -202,14 +200,13 @@ function openModal(p) {
   $('mcode').textContent = p.c;
   $('mfit').textContent = fitText(p) || 'Universal / sin vehículo específico';
   $('mstock').innerHTML = stockHtml(p);
-  $('mcost').textContent = fmt2(p.cost);
   $('mprice').textContent = fmt(p.p);
   $('modal').style.display = 'flex';
 }
 $('copy').onclick = () => {
   if (!current) return;
   const p = current;
-  const txt = `*${p.c}* — ${p.n}\n🚗 Le queda a: ${fitText(p) || 'Universal'}\nExistencia: ${p.s == null ? 'sin registro' : p.s}\nCosto: ${fmt2(p.cost)}\n*Precio de venta: ${fmt(p.p)}*`;
+  const txt = `*${p.c}* — ${p.n}\n🚗 Le queda a: ${fitText(p) || 'Universal'}\nExistencia: ${p.s == null ? 'sin registro' : p.s}\n*Precio de venta: ${fmt(p.p)}*`;
   navigator.clipboard.writeText(txt).then(() => { $('copy').textContent = '✅ Ficha copiada'; setTimeout(() => $('copy').textContent = '📋 Copiar ficha para WhatsApp', 1800); });
 };
 $('mclose').onclick = () => $('modal').style.display = 'none';
